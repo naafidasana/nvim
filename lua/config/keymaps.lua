@@ -12,7 +12,6 @@ map("v", "<", "<gv")
 map("v", ">", ">gv")
 
 map("n", "<leader>w", "<cmd>write<CR>", { desc = "Write" })
-map("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
 
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "<leader>cq", vim.diagnostic.setloclist, { desc = "Diagnostics to loclist" })

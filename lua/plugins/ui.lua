@@ -5,6 +5,22 @@ require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
 require("mini.statusline").setup()
+require("mini.tabline").setup()
+require("mini.bufremove").setup()
+
+vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<leader>x", function()
+  MiniBufremove.delete()
+end, { desc = "Close buffer" })
+vim.keymap.set("n", "<leader>bo", function()
+  local current = vim.api.nvim_get_current_buf()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if buf ~= current and vim.bo[buf].buflisted then
+      MiniBufremove.delete(buf)
+    end
+  end
+end, { desc = "Close other buffers" })
 
 local clue = require("mini.clue")
 clue.setup({
