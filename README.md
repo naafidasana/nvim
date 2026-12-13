@@ -42,6 +42,7 @@ Leader is `Space`. Press it and wait to see what's available.
 | `<leader>x` | Close buffer |
 | `<leader><leader>` | Find files |
 | `<leader>fg` | Grep project |
+| `Ctrl+/` | Toggle floating terminal |
 | `gd` / `grr` / `grn` / `gra` | Definition / references / rename / code action |
 | `<leader>cf` | Format |
 | `<leader>ch` | Switch C++ header/source |
