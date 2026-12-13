@@ -4,9 +4,6 @@ require("mini.pairs").setup()
 require("mini.surround").setup()
 require("mini.ai").setup()
 
-require("oil").setup({ view_options = { show_hidden = true } })
-map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
-
 local fzf = require("fzf-lua")
 fzf.setup({ "default-title" })
 fzf.register_ui_select()

@@ -19,7 +19,7 @@ vim.pack.add({
   gh("folke/tokyonight.nvim"),
   gh("nvim-mini/mini.nvim"),
   gh("ibhagwan/fzf-lua"),
-  gh("stevearc/oil.nvim"),
+  gh("nvim-tree/nvim-tree.lua"),
   gh("lewis6991/gitsigns.nvim"),
   gh("nvim-treesitter/nvim-treesitter"),
   gh("neovim/nvim-lspconfig"),
