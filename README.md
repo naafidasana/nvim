@@ -1,26 +1,56 @@
 # nvim
 
-Personal Neovim config for C++, Python and Rust. Uses the built-in `vim.pack` plugin manager.
+My Neovim config, set up for C++, Python and Rust. Small, built from scratch, and managed with Neovim's built-in plugin manager (`vim.pack`).
+
+The previous LazyVim-based config lives on the [`lazyvim`](../../tree/lazyvim) branch.
+
+## What's included
+
+- **LSP:** clangd (C/C++), basedpyright + ruff (Python), rust-analyzer (Rust), lua_ls
+- **Completion:** blink.cmp
+- **Formatting on save:** clang-format, ruff, rustfmt, stylua
+- **Debugging:** nvim-dap with codelldb (C/C++/Rust) and debugpy (Python)
+- **Syntax:** nvim-treesitter
+- **Navigation:** fzf-lua for files and grep, nvim-tree as a side panel
+- **UI:** tokyonight, buffer tabs, statusline, a welcome screen and key hints (mini.nvim)
+- **Git:** gitsigns
 
 ## Requirements
 
-- Neovim 0.13+
+- Neovim 0.13 or newer
 - git, curl, tar, a C compiler, ripgrep, fzf
-- Optional: fd, rustup (`rustup component add rust-analyzer rustfmt clippy`)
+- Optional: fd, and rustup for Rust (`rustup component add rust-analyzer rustfmt clippy`)
 
 ## Install
 
 ```sh
-git clone <repo-url> ~/.config/nvim
+git clone git@github.com:naafidasana/nvim.git ~/.config/nvim
 nvim
 ```
 
-On first launch, plugins install at the revisions in `nvim-pack-lock.json`. Mason then installs
-clangd, clang-format, basedpyright, ruff, codelldb, debugpy, lua-language-server, stylua and tree-sitter-cli,
-and treesitter parsers compile after that. Restart once it settles.
+The first launch installs the plugins at the versions pinned in `nvim-pack-lock.json`. Mason then installs the language servers, formatters and debuggers, and the treesitter parsers compile after that. Restart once it finishes.
+
+## Keys
+
+Leader is `Space`. Press it and wait to see what's available.
+
+| Key | Action |
+|---|---|
+| `Ctrl+h` | Jump between the file explorer and code |
+| `<leader>e` | Show/hide the file explorer |
+| `Shift+h` / `Shift+l` | Previous/next buffer tab |
+| `<leader>x` | Close buffer |
+| `<leader><leader>` | Find files |
+| `<leader>fg` | Grep project |
+| `gd` / `grr` / `grn` / `gra` | Definition / references / rename / code action |
+| `<leader>cf` | Format |
+| `<leader>ch` | Switch C++ header/source |
+| `<leader>db` | Toggle breakpoint |
+| `<leader>dc` | Start/continue debugging |
+| `<leader>dn` / `<leader>di` / `<leader>do` | Step over / into / out |
 
 ## Maintenance
 
-- `:packupdate` updates plugins (commit the updated lockfile)
-- `:Mason` manages language tools
-- `:FormatToggle[!]` toggles format-on-save globally (or for the buffer with `!`)
+- `:packupdate` updates plugins, then commit `nvim-pack-lock.json`
+- `:Mason` manages language servers and tools
+- `:FormatToggle` turns format-on-save off/on (`:FormatToggle!` for the current buffer only)
