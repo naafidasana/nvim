@@ -1,28 +1,8 @@
 local api = require("nvim-tree.api")
 
-local side = "left"
-local width = 25
-
-local function win_config()
-  return {
-    relative = "editor",
-    border = "rounded",
-    width = width,
-    height = vim.o.lines - vim.o.cmdheight - 4,
-    row = 1,
-    col = side == "left" and 1 or vim.o.columns - width - 3,
-  }
-end
-
 require("nvim-tree").setup({
-  view = {
-    width = width,
-    float = {
-      enable = true,
-      quit_on_focus_loss = false,
-      open_win_config = win_config,
-    },
-  },
+  view = { side = "left", width = 25 },
+  hijack_directories = { enable = false },
   update_focused_file = { enable = true },
   renderer = { group_empty = true },
 })
@@ -39,12 +19,18 @@ vim.keymap.set("n", "<leader>e", function()
   api.tree.toggle({ find_file = true, focus = false })
 end, { desc = "Toggle file explorer" })
 
-vim.api.nvim_create_autocmd("VimResized", {
+vim.api.nvim_create_autocmd("QuitPre", {
   group = vim.api.nvim_create_augroup("user_explorer", { clear = true }),
   callback = function()
-    local win = api.tree.winid()
-    if win then
-      vim.api.nvim_win_set_config(win, win_config())
+    local tree = api.tree.winid()
+    if not tree or vim.api.nvim_get_current_win() == tree then
+      return
+    end
+    local normal = vim.tbl_filter(function(w)
+      return vim.api.nvim_win_get_config(w).relative == ""
+    end, vim.api.nvim_tabpage_list_wins(0))
+    if #normal == 2 then
+      api.tree.close()
     end
   end,
 })

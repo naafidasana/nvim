@@ -8,6 +8,43 @@ require("mini.statusline").setup()
 require("mini.tabline").setup()
 require("mini.bufremove").setup()
 
+local starter = require("mini.starter")
+starter.setup({
+  evaluate_single = true,
+  items = {
+    { name = "Find file", action = "FzfLua files", section = "Actions" },
+    { name = "Grep text", action = "FzfLua live_grep", section = "Actions" },
+    { name = "New file", action = "enew", section = "Actions" },
+    { name = "Explorer", action = "NvimTreeOpen", section = "Actions" },
+    { name = "Quit", action = "qall", section = "Actions" },
+    starter.sections.recent_files(5, true, function(path)
+      local dir = vim.fn.fnamemodify(path, ":~:.:h")
+      return dir == "." and "" or string.format(" (%s)", dir)
+    end),
+  },
+  footer = "",
+  content_hooks = {
+    starter.gen_hook.adding_bullet(),
+    starter.gen_hook.aligning("center", "center"),
+  },
+})
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  group = vim.api.nvim_create_augroup("user_starter", { clear = true }),
+  callback = function()
+    if vim.fn.argc() ~= 1 or vim.fn.isdirectory(vim.fn.argv(0)) == 0 then
+      return
+    end
+    local dir_buf = vim.api.nvim_get_current_buf()
+    vim.cmd.cd(vim.fn.fnameescape(vim.fn.argv(0)))
+    require("nvim-tree.api").tree.toggle({ focus = false })
+    starter.open()
+    if vim.api.nvim_buf_is_valid(dir_buf) then
+      vim.api.nvim_buf_delete(dir_buf, { force = true })
+    end
+  end,
+})
+
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<leader>x", function()
