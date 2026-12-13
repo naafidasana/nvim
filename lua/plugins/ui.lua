@@ -8,6 +8,23 @@ require("mini.statusline").setup()
 require("mini.tabline").setup()
 require("mini.bufremove").setup()
 
+function _G.tabline_with_explorer()
+  local prefix = ""
+  local tree = require("nvim-tree.api").tree.winid()
+  if tree and vim.fn.win_screenpos(tree)[2] == 1 then
+    prefix = "%#NvimTreeNormal#" .. string.rep(" ", vim.api.nvim_win_get_width(tree) + 1) .. "%<"
+  end
+  return prefix .. MiniTabline.make_tabline_string()
+end
+vim.o.tabline = "%!v:lua.tabline_with_explorer()"
+
+vim.api.nvim_create_autocmd({ "WinNew", "WinClosed", "WinResized" }, {
+  group = vim.api.nvim_create_augroup("user_tabline", { clear = true }),
+  callback = function()
+    vim.schedule(vim.cmd.redrawtabline)
+  end,
+})
+
 local starter = require("mini.starter")
 starter.setup({
   evaluate_single = true,
