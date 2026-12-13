@@ -22,7 +22,17 @@ map("n", "<leader>fS", fzf.lsp_live_workspace_symbols, { desc = "Workspace symbo
 map("n", "<leader>f.", fzf.resume, { desc = "Resume last picker" })
 
 local gitsigns = require("gitsigns")
+local git_signs = {
+  add = { text = "+" },
+  change = { text = "~" },
+  delete = { text = "-" },
+  topdelete = { text = "-" },
+  changedelete = { text = "~" },
+  untracked = { text = "+" },
+}
 gitsigns.setup({
+  signs = git_signs,
+  signs_staged = git_signs,
   on_attach = function(buf)
     local function bmap(mode, lhs, rhs, desc)
       map(mode, lhs, rhs, { buffer = buf, desc = desc })
