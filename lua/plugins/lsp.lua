@@ -4,6 +4,8 @@ local tools = {
   "basedpyright",
   "clang-format",
   "clangd",
+  "codelldb",
+  "debugpy",
   "lua-language-server",
   "ruff",
   "stylua",

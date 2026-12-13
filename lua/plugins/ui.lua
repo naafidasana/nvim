@@ -25,6 +25,7 @@ clue.setup({
   clues = {
     { mode = "n", keys = "<Leader>b", desc = "+buffer" },
     { mode = "n", keys = "<Leader>c", desc = "+code" },
+    { mode = "n", keys = "<Leader>d", desc = "+debug" },
     { mode = "n", keys = "<Leader>f", desc = "+find" },
     { mode = "n", keys = "<Leader>h", desc = "+git hunk" },
     clue.gen_clues.builtin_completion(),

@@ -26,4 +26,7 @@ vim.pack.add({
   gh("mason-org/mason.nvim"),
   { src = gh("saghen/blink.cmp"), version = vim.version.range("1") },
   gh("stevearc/conform.nvim"),
+  gh("mfussenegger/nvim-dap"),
+  gh("igorlfs/nvim-dap-view"),
+  gh("mfussenegger/nvim-dap-python"),
 }, { confirm = false })

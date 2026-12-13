@@ -16,7 +16,7 @@ nvim
 ```
 
 On first launch, plugins install at the revisions in `nvim-pack-lock.json`. Mason then installs
-clangd, clang-format, basedpyright, ruff, lua-language-server, stylua and tree-sitter-cli,
+clangd, clang-format, basedpyright, ruff, codelldb, debugpy, lua-language-server, stylua and tree-sitter-cli,
 and treesitter parsers compile after that. Restart once it settles.
 
 ## Maintenance
