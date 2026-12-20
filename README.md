@@ -11,7 +11,7 @@ The previous LazyVim-based config lives on the [`lazyvim`](../../tree/lazyvim) b
 - **Formatting on save:** clang-format, ruff, rustfmt, stylua
 - **Debugging:** nvim-dap with codelldb (C/C++/Rust) and debugpy (Python)
 - **Syntax:** nvim-treesitter
-- **Navigation:** fzf-lua for files and grep, nvim-tree as a side panel
+- **Navigation:** fzf-lua for files and grep, nvim-tree as a side panel, harpoon for marked files
 - **UI:** tokyonight, buffer tabs, statusline, a welcome screen and key hints (mini.nvim)
 - **Git:** gitsigns
 
@@ -40,6 +40,9 @@ Leader is `Space`. Press it and wait to see what's available.
 | `<leader>e` | Show/hide the file explorer |
 | `Shift+h` / `Shift+l` | Previous/next buffer tab |
 | `<leader>x` | Close buffer |
+| `<leader>a` | Add file to harpoon |
+| `Ctrl+e` | Harpoon menu |
+| `<leader>1`–`<leader>8` | Jump to harpoon file 1–8 |
 | `<leader><leader>` | Find files |
 | `<leader>fg` | Grep project |
 | `Ctrl+/` | Toggle floating terminal |

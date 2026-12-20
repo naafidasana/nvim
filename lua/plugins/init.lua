@@ -21,6 +21,8 @@ vim.pack.add({
   gh("ibhagwan/fzf-lua"),
   gh("nvim-tree/nvim-tree.lua"),
   gh("lewis6991/gitsigns.nvim"),
+  gh("nvim-lua/plenary.nvim"),
+  { src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
   gh("nvim-treesitter/nvim-treesitter"),
   gh("neovim/nvim-lspconfig"),
   gh("mason-org/mason.nvim"),

@@ -21,6 +21,20 @@ map("n", "<leader>fs", fzf.lsp_document_symbols, { desc = "Document symbols" })
 map("n", "<leader>fS", fzf.lsp_live_workspace_symbols, { desc = "Workspace symbols" })
 map("n", "<leader>f.", fzf.resume, { desc = "Resume last picker" })
 
+local harpoon = require("harpoon")
+harpoon:setup()
+map("n", "<leader>a", function()
+  harpoon:list():add()
+end, { desc = "Harpoon file" })
+map("n", "<C-e>", function()
+  harpoon.ui:toggle_quick_menu(harpoon:list())
+end, { desc = "Harpoon menu" })
+for i = 1, 8 do
+  map("n", "<leader>" .. i, function()
+    harpoon:list():select(i)
+  end, { desc = "Harpoon file " .. i })
+end
+
 local gitsigns = require("gitsigns")
 local git_signs = {
   add = { text = "+" },
